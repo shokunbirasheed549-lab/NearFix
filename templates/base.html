@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NearFix - Trusted Artisans Near You</title>
+    {% load static %}
+    <link rel="icon" type="image/png" href="{% static 'image/FixNear Repair Locator Logo.png' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="{% url 'home' %}" class="logo">Fix<span>Near</span></a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="active">Home</a>
+                <a href="#">Services</a>
+                <a href="#">How It Works</a>
+                <a href="#">About Us</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="login-btn">Log In</a>
+                <a href="#" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>Fix<span>Near</span></h3>
+                <p>Connecting you with trusted artisans in your neighbourhood.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#">Find Artisans</a><br>
+                <a href="#">Join as Artisan</a><br>
+                <a href="#">How It Works</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Mushin, Lagos, Nigeria</p>
+                <p>support@fixnear.ng</p>
+            </div>
+        </div>
+        <p class="copyright">© 2026 FixNear. All rights reserved.</p>
+    </footer>
+</body>
+</html>

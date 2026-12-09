@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero" style="background-image: url('{% static 'image/NearFix.png' %}');">
+    <div class="container hero-flex">
+        <div class="hero-text">
+            <h1>Find Trusted Artisans<br><span>Near You.</span></h1>
+            <p>Connect with verified electricians, plumbers, carpenters and more — right in your neighbourhood, ready when you are.</p>
+            
+            <!-- SEARCH BAR -->
+            <form method="GET" action="#" class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="q" placeholder="What do you need fixed?">
+                <div class="divider"></div>
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" name="location" value="Mushin, Lagos" placeholder="Location">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="hero-tags">
+                <span><i class="fa-solid fa-check"></i> Verified Artisans</span>
+                <span><i class="fa-solid fa-check"></i> Fair Prices</span>
+                <span><i class="fa-solid fa-check"></i> Same-Day Service</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- POPULAR SERVICES -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2>Popular Services</h2>
+                <p>Explore the services your neighbours trust most.</p>
+            </div>
+            <a href="#" class="view-all">View All Services →</a>
+        </div>
+
+        <div class="services-grid">
+            <!-- This loops from your Django view -->
+            {% for service in services %}
+            <a href="{% url 'artisan_list' %}?q={{ service.name }}" class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-{{ service.icon }}"></i></div>
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.artisan_count }}+ artisans</p>
+            </a>
+            {% empty %}
+            <!-- Fallback if no data yet -->
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-bolt"></i></div><h3>Electricians</h3><p>120+ artisans</p></div>
+            
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-droplet"></i></div><h3>Plumbers</h3><p>95+ artisans</p></div>
+
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-hammer"></i></div><h3>Carpenters</h3><p>80+ artisans</p></div>
+
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-paint-roller"></i></div><h3>Painters</h3><p>65+ artisans</p></div>
+
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-fan"></i></div><h3>AC Technicians</h3><p>45+ artisans</p></div>
+
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-wrench"></i></div><h3>Mechanics</h3><p>110+ artisans</p></div>
+
+            <div class="service-card"><div class="icon-box"><i class="fa-solid fa-wifi"></i></div><h3>Technicians</h3><p>70+ artisans</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED ARTISANS -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-head">
+            <div><h2>Featured Artisans</h2><p>Top-rated professionals in Mushin, Lagos.</p></div>
+            <a href="#" class="view-all">View All Artisans →</a>
+        </div>
+
+        <div class="artisans-grid">
+            {% for artisan in artisans %}
+            <div class="artisan-card">
+                <img src="{{ artisan.photo.url }}" alt="{{ artisan.user.get_full_name }}">
+                {% if artisan.is_verified %}<span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>{% endif %}
+                <div class="artisan-body">
+                    <h3>{{ artisan.user.get_full_name }}</h3>
+                    <p class="service-name">{{ artisan.service.name }} • {{ artisan.experience_years }} yrs exp</p>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> {{ artisan.location }}</p>
+                    <div class="rating-row">
+                        <span class="stars">★★★★★ {{ artisan.avg_rating|default:"4.8" }}</span>
+                        <span class="fee">₦{{ artisan.call_out_fee }} Call-out</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn-view">View Profile</a>
+                        <a href="https://wa.me/{{ artisan.phone }}" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Contact</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="artisan-card"><img src="{% static "image/Adeyemi Ogundele.png" %}" alt="Artisan"><div class="artisan-body"><h3>Adeyemi Ogundele</h3><p class="service-name">Electrician • 10 yrs exp</p><p class="location">📍 Mushin, Lagos</p><div class="rating-row"><span>★★★★★ 4.9</span><span>₦5,000 Call-out</span></div><div class="card-actions"><a href="#" class="btn-view">View Profile</a><a href="#" class="btn-whatsapp">Contact</a></div></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+    <div class="container center">
+        <h2>How FixNear Works</h2>
+        <p>Getting your fix is as easy as 1-2-3-4.</p>
+        <div class="steps-grid">
+            <div class="step"><div class="step-num">1</div><h3>Search</h3><p>Tell us what you need and where you are.</p></div>
+            <div class="step"><div class="step-num">2</div><h3>Compare</h3><p>Browse verified profiles, ratings and prices.</p></div>
+            <div class="step"><div class="step-num">3</div><h3>Book & Chat</h3><p>Contact your artisan directly via WhatsApp.</p></div>
+            <div class="step"><div class="step-num">4</div><h3>Get Fixed</h3><p>Relax while your artisan gets the job done.</p></div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services | FixNear{% endblock %}
+
+{% block content %}
+<link rel="stylesheet"
+href="{% static 'css/services.css' %}">
+
+<section class="services-hero">
+    <span class="service-tag">WHAT WE OFFER</span>
+    <h1>Find the Right <span>Service</span> for Your Needs</h1>
+    <p>
+        Connect with trusted local professionals for reliable
+        repairs, installations and maintenance.
+    </p>
+</section>
+
+<section class="services-section">
+
+    <div class="section-heading">
+        <h2>Explore Our Services</h2>
+        <p>Professional help is just a few clicks away.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon electric">
+                <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <h3>Electrical Services</h3>
+            <p>Professional electrical installation, wiring,
+                troubleshooting and repairs.</p>
+            <a href="#">Find Electricians <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon plumbing">
+                <i class="fa-solid fa-faucet"></i>
+            </div>
+            <h3>Plumbing Services</h3>
+            <p>Get help with leaking pipes, blocked drains,
+                taps and water installations.</p>
+            <a href="#">Find Plumbers <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon ac">
+                <i class="fa-solid fa-snowflake"></i>
+            </div>
+            <h3>AC Services</h3>
+            <p>Air conditioner installation, servicing,
+                maintenance and repairs.</p>
+            <a href="#">Find AC Technicians <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon generator">
+                <i class="fa-solid fa-gears"></i>
+            </div>
+            <h3>Generator Services</h3>
+            <p>Generator repairs, maintenance,
+                servicing and troubleshooting.</p>
+            <a href="#">Find Mechanics <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon carpentry">
+                <i class="fa-solid fa-hammer"></i>
+            </div>
+            <h3>Carpentry Services</h3>
+            <p>Furniture repairs, woodwork,
+                installations and custom fittings.</p>
+            <a href="#">Find Carpenters <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon painting">
+                <i class="fa-solid fa-paint-roller"></i>
+            </div>
+            <h3>Painting Services</h3>
+            <p>Interior and exterior painting,
+                wall finishing and decoration.</p>
+            <a href="#">Find Painters <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+    </div>
+</section>
+
+<section class="services-cta">
+    <h2>Need a Reliable Technician?</h2>
+    <p>Find trusted professionals around your neighbourhood.</p>
+    <a href="#">Find an Artisan</a>
+</section>
+
+{% endblock %}
